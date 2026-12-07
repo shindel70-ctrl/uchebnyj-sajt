@@ -99,11 +99,30 @@
     display:inline-block;font-family:'Oswald',sans-serif;font-weight:600;
     font-size:1.05rem;text-decoration:none;text-align:center;
     padding:14px 30px;border-radius:6px;letter-spacing:.4px;
+    position:relative;overflow:hidden;
   }
-  .btn-red{background:var(--electric);color:#fff}
-  .btn-red:hover{background:var(--electric-dark)}
+  .btn-red{
+    background:var(--electric);color:#fff;
+    box-shadow:0 0 22px rgba(78,127,232,.45),0 0 6px rgba(78,127,232,.35);
+  }
+  .btn-red:hover{background:var(--electric-dark);box-shadow:0 0 34px rgba(78,127,232,.7),0 0 10px rgba(78,127,232,.5)}
   .btn-ghost{border:2px solid var(--violet);color:var(--text)}
-  .btn-ghost:hover{border-color:var(--lavender)}
+  .btn-ghost:hover{border-color:var(--lavender);box-shadow:0 0 20px rgba(152,145,221,.35)}
+
+  /* Волна - пробегающий блик по кнопке */
+  .btn::before{
+    content:"";position:absolute;top:-50%;left:-70%;width:45%;height:200%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);
+    transform:skewX(-20deg);
+    animation:btn-wave 2.8s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .btn-ghost::before{animation-delay:1.4s}
+  @keyframes btn-wave{
+    0%{left:-70%}
+    60%,100%{left:130%}
+  }
+  @media (prefers-reduced-motion:reduce){.btn::before{animation:none}}
   .hero-facts{margin-top:26px;font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 22px}
   .hero-facts b{color:var(--text);font-weight:600}
 
